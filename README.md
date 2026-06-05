@@ -228,10 +228,10 @@ Metric: **F1 score**.
 
 Observed values:
 
-- `F1_X = 0.345`
-- `F1_Y = 0.203`
-- Observed statistic = **-0.141**
-- p-value = **0.985**
+- `F1_X = 0.353`
+- `F1_Y = 0.182`
+- Observed statistic = **-0.171**
+- p-value = **0.995**
 
 Conclusion: I fail to reject the null hypothesis; there is no statistical evidence that Group X is disadvantaged under this metric in this test split.
 
