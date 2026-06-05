@@ -200,16 +200,16 @@ Best hyperparameters:
 
 - `max_depth = 8`
 - `min_samples_leaf = 3`
-- `n_estimators = 200`
+- `n_estimators = 400`
 
 Final performance:
 
-- Accuracy = **0.759**
-- F1 = **0.321**
+- Accuracy = **0.775**
+- F1 = **0.324**
 
 Improvement:
 
-- F1 increased by **+0.034** over baseline.
+- F1 increased by **+0.038** over baseline.
 
 ## Fairness Analysis
 
