@@ -11,7 +11,9 @@ My central question is:
 
 **Among these five genres, which audio and metadata features are associated with higher Spotify popularity?**
 
-The cleaned analysis dataset has **5,000 rows** (1,000 tracks per selected genre). Key columns for this question include:
+**Why this matters:** Popularity shapes playlist placement and recommendation reach. Linking measurable audio and metadata to popularity helps listeners, artists, and developers reason about what tends to surface on Spotify—not as a causal recipe, but as a pattern in the data.
+
+The raw `music_tracks.csv` file contains about **114,000** rows across 114 genres. The cleaned analysis dataset used in this report has **5,000 rows** (1,000 tracks per selected genre). Key columns for this question include:
 
 - `popularity`: Spotify popularity score (0-100).
 - `track_genre`: genre label.
@@ -100,6 +102,8 @@ Interpretation:
 - There is very strong evidence that `tempo` missingness depends on genre.
 - This supports a **MAR-like mechanism** for tempo missingness with respect to observed genre.
 
+For artist-level columns from the merge (`artist_followers`, `artist_popularity`), missingness occurs when a parsed primary artist from `music_tracks.csv` fails to match a name in `artists.csv`. This points to join mismatch/identifier issues (aliases, formatting, collaboration naming), not selective hiding of follower/popularity values after a successful match. So these columns are also most consistent with a MAR-like mechanism tied to observed join-related fields.
+
 Potential NMAR note: columns like `album_name` could be NMAR if missingness is driven by metadata ingestion quality not present in the dataset; additional Spotify pipeline metadata would help evaluate this.
 
 Related missingness plot:
@@ -119,6 +123,8 @@ I test whether explicit labeling is associated with popularity in this selected-
 - **Alternative hypothesis:** Explicit tracks have higher average popularity.
 - **Test statistic:** Difference in sample means, `mean(popularity | explicit) - mean(popularity | non-explicit)`.
 - **Significance level:** 0.05.
+
+**Why this test:** A permutation test shuffles explicit labels to build a null distribution for the mean difference without assuming normality (popularity is skewed). The mean-difference statistic matches the directional alternative (explicit higher).
 
 Results from a permutation test:
 
@@ -183,7 +189,7 @@ This baseline is reasonable but leaves room for improvement, especially on minor
 
 Improvements over baseline:
 
-1. Added engineered interaction features (pairwise interactions among `danceability`, `energy`, `valence`).
+1. Added engineered interaction features (degree-2 polynomial on `danceability`, `energy`, `valence`) so the model can use joint audio profiles—popularity often depends on combinations of mood and intensity, not single features alone.
 2. Switched to a tuned Random Forest classifier.
 3. Performed `GridSearchCV` for:
    - `n_estimators` in {200, 400}
@@ -213,6 +219,8 @@ I evaluated whether model performance differs by genre grouping:
 - **Group Y:** `classical`, `country`, and `jazz`
 
 Metric: **F1 score**.
+
+- **Significance level:** α = 0.05.
 
 - **Null hypothesis:** Model F1 is the same across groups up to chance.
 - **Alternative hypothesis:** Model F1 is lower for Group X.
