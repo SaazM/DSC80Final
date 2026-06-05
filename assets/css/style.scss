@@ -21,3 +21,11 @@ a {
 a:hover {
   color: #163a5c;
 }
+
+.page-header > a.btn {
+  display: none !important;
+}
+
+.site-footer-owner {
+  display: none !important;
+}
