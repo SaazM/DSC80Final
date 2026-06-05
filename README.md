@@ -205,11 +205,11 @@ Best hyperparameters:
 Final performance:
 
 - Accuracy = **0.775**
-- F1 = **0.324**
+- F1 = **0.3243**
 
 Improvement:
 
-- F1 increased by **+0.038** over baseline.
+- F1 increased by **+0.0376** over baseline.
 
 ## Fairness Analysis
 
@@ -228,10 +228,10 @@ Metric: **F1 score**.
 
 Observed values:
 
-- `F1_X = 0.353`
-- `F1_Y = 0.182`
-- Observed statistic = **-0.171**
-- p-value = **0.995**
+- `F1_X = 0.3525`
+- `F1_Y = 0.1818`
+- Observed statistic = **-0.1707**
+- p-value = **0.9952**
 
 Conclusion: I fail to reject the null hypothesis; there is no statistical evidence that Group X is disadvantaged under this metric in this test split.
 
